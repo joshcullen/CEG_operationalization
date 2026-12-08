@@ -25,7 +25,7 @@ predict_models = function(dyn_rast_files, static_rast_dir, savename, get_date, b
   dyn_rast <- rast(dyn_rast_files)
   dyn_names <- dyn_rast_files |>
     basename() |> 
-    str_remove(pattern = glue("_{get_date}.*$"))
+    str_remove(pattern = "_[0-9]{4}-[0-9]{2}-[0-9]{2}.*$")
   names(dyn_rast) <- dyn_names
   
   static_rast <- rast(list.files(static_rast_dir, full.names = TRUE))
