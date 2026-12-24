@@ -238,6 +238,7 @@ gtag('config', 'G-VJ65XWLC94', { 'anonymize_ip': true});
 
 <p>The most recent map products from the model are shown below, in addition to an interactive map of the latest prediction.</p>
 <p><strong>Status of environmental products from CMEMS:</strong></p>
+<div class="cell" data-original.code="[&quot;for (i in seq_along(badge)) {&quot;,&quot;  cat(&quot;- &quot;)&quot;,&quot;  cat(paste0(names(badge)[i], &quot;: &quot;))&quot;,&quot;  cat(paste(badge[[i]], &quot;\n&quot;))&quot;,&quot;}&quot;]">
 <ul>
 <li>METOFFICE-GLO-SST-L4-NRT-OBS-SST-V2: <a href="https://data.marine.copernicus.eu/product/SST_GLO_SST_L4_NRT_OBSERVATIONS_010_001/description"><img src="https://img.shields.io/badge/Status-Running-brightgreen?style=flat.png" class="img-fluid" alt="Static Badge"></a></li>
 <li>cmems_mod_glo_bgc-bio_anfc_0.25deg_P1D-m: <a href="https://data.marine.copernicus.eu/product/GLOBAL_ANALYSISFORECAST_BGC_001_028/description"><img src="https://img.shields.io/badge/Status-Running-brightgreen?style=flat.png" class="img-fluid" alt="Static Badge"></a></li>
@@ -245,49 +246,50 @@ gtag('config', 'G-VJ65XWLC94', { 'anonymize_ip': true});
 <li>cmems_obs-oc_glo_bgc-plankton_nrt_l4-gapfree-multi-4km_P1D: <a href="https://data.marine.copernicus.eu/product/OCEANCOLOUR_GLO_BGC_L4_NRT_009_102/description"><img src="https://img.shields.io/badge/Status-Running-brightgreen?style=flat.png" class="img-fluid" alt="Static Badge"></a></li>
 <li>cmems_mod_glo_phy_anfc_0.083deg_P1D-m: <a href="https://data.marine.copernicus.eu/product/GLOBAL_ANALYSISFORECAST_PHY_001_024/description"><img src="https://img.shields.io/badge/Status-Running-brightgreen?style=flat.png" class="img-fluid" alt="Static Badge"></a></li>
 </ul>
+</div>
 <section id="latest-map-products" class="level2">
 <h2 class="anchored" data-anchor-id="latest-map-products">Latest Map Products</h2>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;library(bslib)&quot;,&quot;library(htmltools)&quot;,&quot;library(httr)&quot;,&quot;library(glue)&quot;,&quot;&quot;,&quot;bs_theme_dependencies(bs_theme(preset = &quot;bootstrap&quot;)) |>&quot;,&quot;  lapply(function(x) {&quot;,&quot;    if (x$name == &quot;bootstrap&quot;) {&quot;,&quot;      x$name <- &quot;bootstrap-from-bslib&quot;&quot;,&quot;    }&quot;,&quot;    x&quot;,&quot;  }) |>&quot;,&quot;  htmltools::tagList()&quot;,&quot;&quot;,&quot;&quot;,&quot;# Find latest products in GH repo&quot;,&quot;prods <- GET(&quot;https://api.github.com/repos/joshcullen/CEG_operationalization/contents/model_prediction/TopPredatorWatch/img&quot;)&quot;,&quot;stop_for_status(prods)&quot;,&quot;filelist <- unlist(lapply(content(prods), &quot;[&quot;, &quot;name&quot;), use.names = F)&quot;,&quot;prod_dates <- data.frame(idx = seq_along(filelist),&quot;,&quot;                         date = gsub(&quot;^[A-Za-z]+\\_|\\.png$&quot;, &quot;&quot;, filelist) |> &quot;,&quot;                           as.Date()&quot;,&quot;                         )&quot;,&quot;&quot;,&quot;latest <- prod_dates |> &quot;,&quot;  arrange(desc(date))&quot;,&quot;&quot;,&quot;# Create tabset panel for latest products&quot;,&quot;navset_card_tab(&quot;,&quot;  nav_panel(title = &quot;Latest&quot;,&quot;,&quot;            img(src = glue(&quot;https://github.com/joshcullen/CEG_operationalization/blob/main/model_prediction/TopPredatorWatch/img/{filelist[latest$idx[1]]}?raw=true&quot;, width = &quot;100%&quot;))),&quot;,&quot;  nav_panel(title = &quot;Latest - 1&quot;,&quot;,&quot;            img(src = glue(&quot;https://github.com/joshcullen/CEG_operationalization/blob/main/model_prediction/TopPredatorWatch/img/{filelist[latest$idx[2]]}?raw=true&quot;, width = &quot;100%&quot;))),&quot;,&quot;  nav_panel(title = &quot;Latest - 2&quot;,&quot;,&quot;            img(src = glue(&quot;https://github.com/joshcullen/CEG_operationalization/blob/main/model_prediction/TopPredatorWatch/img/{filelist[latest$idx[3]]}?raw=true&quot;, width = &quot;100%&quot;))),&quot;,&quot;  nav_panel(title = &quot;Latest - 3&quot;,&quot;,&quot;            img(src = glue(&quot;https://github.com/joshcullen/CEG_operationalization/blob/main/model_prediction/TopPredatorWatch/img/{filelist[latest$idx[4]]}?raw=true&quot;, width = &quot;100%&quot;)))&quot;,&quot;  )&quot;]">
 <div class="cell-output-display">
 
 </div>
 <div class="cell-output-display">
 <div class="card bslib-card bslib-mb-spacing html-fill-item html-fill-container" data-bslib-card-init="" data-require-bs-caller="card()" data-require-bs-version="5">
 <div class="card-header bslib-gap-spacing">
-<ul class="nav nav-tabs card-header-tabs" data-tabsetid="7436">
+<ul class="nav nav-tabs card-header-tabs" data-tabsetid="9589">
 <li class="active">
-<a href="#tab-7436-1" data-toggle="tab" data-bs-toggle="tab" data-value="Latest">Latest</a>
+<a href="#tab-9589-1" data-toggle="tab" data-bs-toggle="tab" data-value="Latest">Latest</a>
 </li>
 <li>
-<a href="#tab-7436-2" data-toggle="tab" data-bs-toggle="tab" data-value="Latest - 1">Latest - 1</a>
+<a href="#tab-9589-2" data-toggle="tab" data-bs-toggle="tab" data-value="Latest - 1">Latest - 1</a>
 </li>
 <li>
-<a href="#tab-7436-3" data-toggle="tab" data-bs-toggle="tab" data-value="Latest - 2">Latest - 2</a>
+<a href="#tab-9589-3" data-toggle="tab" data-bs-toggle="tab" data-value="Latest - 2">Latest - 2</a>
 </li>
 <li>
-<a href="#tab-7436-4" data-toggle="tab" data-bs-toggle="tab" data-value="Latest - 3">Latest - 3</a>
+<a href="#tab-9589-4" data-toggle="tab" data-bs-toggle="tab" data-value="Latest - 3">Latest - 3</a>
 </li>
 </ul>
 </div>
-<div class="tab-content html-fill-item html-fill-container" data-tabsetid="7436">
-<div class="tab-pane active html-fill-item html-fill-container bslib-gap-spacing" data-value="Latest" id="tab-7436-1" style="gap:0;padding:0;">
+<div class="tab-content html-fill-item html-fill-container" data-tabsetid="9589">
+<div class="tab-pane active html-fill-item html-fill-container bslib-gap-spacing" data-value="Latest" id="tab-9589-1" style="gap:0;padding:0;">
+<div class="card-body bslib-gap-spacing html-fill-item html-fill-container" style="margin-top:auto;margin-bottom:auto;flex:1 1 auto;">
+<img src="https://github.com/joshcullen/CEG_operationalization/blob/main/model_prediction/TopPredatorWatch/img/leatherbackTurtle_2026-12-23.png?raw=true">
+</div>
+</div>
+<div class="tab-pane html-fill-item html-fill-container bslib-gap-spacing" data-value="Latest - 1" id="tab-9589-2" style="gap:0;padding:0;">
 <div class="card-body bslib-gap-spacing html-fill-item html-fill-container" style="margin-top:auto;margin-bottom:auto;flex:1 1 auto;">
 <img src="https://github.com/joshcullen/CEG_operationalization/blob/main/model_prediction/TopPredatorWatch/img/leatherbackTurtle_2026-12-22.png?raw=true">
 </div>
 </div>
-<div class="tab-pane html-fill-item html-fill-container bslib-gap-spacing" data-value="Latest - 1" id="tab-7436-2" style="gap:0;padding:0;">
+<div class="tab-pane html-fill-item html-fill-container bslib-gap-spacing" data-value="Latest - 2" id="tab-9589-3" style="gap:0;padding:0;">
 <div class="card-body bslib-gap-spacing html-fill-item html-fill-container" style="margin-top:auto;margin-bottom:auto;flex:1 1 auto;">
 <img src="https://github.com/joshcullen/CEG_operationalization/blob/main/model_prediction/TopPredatorWatch/img/leatherbackTurtle_2026-12-21.png?raw=true">
 </div>
 </div>
-<div class="tab-pane html-fill-item html-fill-container bslib-gap-spacing" data-value="Latest - 2" id="tab-7436-3" style="gap:0;padding:0;">
+<div class="tab-pane html-fill-item html-fill-container bslib-gap-spacing" data-value="Latest - 3" id="tab-9589-4" style="gap:0;padding:0;">
 <div class="card-body bslib-gap-spacing html-fill-item html-fill-container" style="margin-top:auto;margin-bottom:auto;flex:1 1 auto;">
 <img src="https://github.com/joshcullen/CEG_operationalization/blob/main/model_prediction/TopPredatorWatch/img/leatherbackTurtle_2026-12-20.png?raw=true">
-</div>
-</div>
-<div class="tab-pane html-fill-item html-fill-container bslib-gap-spacing" data-value="Latest - 3" id="tab-7436-4" style="gap:0;padding:0;">
-<div class="card-body bslib-gap-spacing html-fill-item html-fill-container" style="margin-top:auto;margin-bottom:auto;flex:1 1 auto;">
-<img src="https://github.com/joshcullen/CEG_operationalization/blob/main/model_prediction/TopPredatorWatch/img/leatherbackTurtle_2026-12-19.png?raw=true">
 </div>
 </div>
 </div>
@@ -450,7 +452,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </section>
 <section id="from-r" class="level3">
 <h3 class="anchored" data-anchor-id="from-r">From R</h3>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;library(curl)&quot;,&quot;library(httr)&quot;,&quot;library(tidyverse)&quot;,&quot;library(glue)&quot;,&quot;&quot;,&quot;download_files_git = function(save_dir, file_type, start_date, end_date){&quot;,&quot;  &quot;,&quot;  folder <- switch(file_type,&quot;,&quot;                   &quot;raster&quot; = &quot;rasters&quot;,&quot;,&quot;                   &quot;image&quot; = &quot;img&quot;)&quot;,&quot;  &quot;,&quot;  # Find files from repo folder&quot;,&quot;  prods <- httr::GET(glue(&quot;https://api.github.com/repos/joshcullen/CEG_operationalization/contents/model_prediction/TopPredatorWatch/{folder}&quot;))&quot;,&quot;  httr::stop_for_status(prods)  #check to make sure no errors w/ request (should return nothing to console if working properly)&quot;,&quot;  filelist <- unlist(lapply(content(prods), &quot;[&quot;, &quot;name&quot;), use.names = F)&quot;,&quot;  prod_df <- data.frame(files = filelist,&quot;,&quot;                        date = gsub(&quot;^[A-Za-z]+\\_|\\.tiff$&quot;, &quot;&quot;, filelist) |> &quot;,&quot;                          as.Date()&quot;,&quot;  )&quot;,&quot;  &quot;,&quot;  # Filter files by date range&quot;,&quot;  prod_filt <- prod_df |> &quot;,&quot;    filter(date >= as.Date(start_date),&quot;,&quot;           date <= as.Date(end_date)) |> &quot;,&quot;    pull(files)&quot;,&quot;  &quot;,&quot;  git_url <- glue(&quot;https://raw.githubusercontent.com/joshcullen/CEG_operationalization/main/model_prediction/TopPredatorWatch/{folder}/{prod_filt}&quot;)&quot;,&quot;  file_dest <- glue(&quot;{save_dir}/{prod_filt}&quot;)&quot;,&quot;  &quot;,&quot;  curl::multi_download(urls = git_url, destfiles = file_dest)&quot;,&quot;}&quot;,&quot;&quot;,&quot;# Download files&quot;,&quot;download_files_git(save_dir = &quot;~/Downloads&quot;,&quot;,&quot;                   file_type = &quot;raster&quot;,&quot;,&quot;                   start_date = &quot;2025-06-25&quot;,&quot;,&quot;                   end_date = &quot;2025-06-30&quot;)&quot;,&quot;download_files_git(save_dir = &quot;~/Downloads&quot;,&quot;,&quot;                   file_type = &quot;image&quot;,&quot;,&quot;                   start_date = &quot;2025-06-25&quot;,&quot;,&quot;                   end_date = &quot;2025-06-30&quot;)&quot;,&quot;&quot;]">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(curl)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(httr)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>

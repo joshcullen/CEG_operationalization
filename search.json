@@ -14,7 +14,7 @@
     "href": "lbst_cmems.html",
     "title": "Leatherback CMEMS model",
     "section": "",
-    "text": "The most recent map products from the model are shown below, in addition to an interactive map of the latest prediction.\nStatus of environmental products from CMEMS:",
+    "text": "The most recent map products from the model are shown below, in addition to an interactive map of the latest prediction.\nStatus of environmental products from CMEMS:\nMETOFFICE-GLO-SST-L4-NRT-OBS-SST-V2: \ncmems_mod_glo_bgc-bio_anfc_0.25deg_P1D-m: \ncmems_obs-sl_glo_phy-ssh_nrt_allsat-l4-duacs-0.125deg_P1D: \ncmems_obs-oc_glo_bgc-plankton_nrt_l4-gapfree-multi-4km_P1D: \ncmems_mod_glo_phy_anfc_0.083deg_P1D-m:",
     "crumbs": [
       "Leatherback Sea Turtle",
       "Leatherback CMEMS model"
@@ -68,7 +68,7 @@
     "href": "lbst_roms.html",
     "title": "Leatherback ROMS model",
     "section": "",
-    "text": "The most recent map products from the model are shown below, in addition to an interactive map of the latest prediction.\nStatus of environmental products from ROMS:\nROMS THREDDS server\nROMS has been down for 6 days",
+    "text": "The most recent map products from the model are shown below, in addition to an interactive map of the latest prediction.\nStatus of environmental products from ROMS:\nROMS THREDDS server\nROMS has been down for 7 days",
     "crumbs": [
       "Leatherback Sea Turtle",
       "Leatherback ROMS model"
